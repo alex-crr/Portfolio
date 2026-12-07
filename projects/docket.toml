@@ -1,0 +1,6 @@
+title      = "Docket"
+drawing_no = "AC-L02"
+period     = "2026 — PRESENT"
+status     = "ACTIVE"
+summary    = "Pocket voice capture and e-ink glance device: hold to talk, captures go to Obsidian. Custom ESP32-S3 carrier for a 2.13\" e-paper panel."
+tags       = ["electronics"]

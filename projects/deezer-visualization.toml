@@ -4,3 +4,5 @@ period     = "2026"
 status     = "DONE"
 summary    = "What your music looks like: Last.fm listening history enriched with the Deezer API, drawn as an album transition graph."
 tags       = ["software", "creative"]
+link       = "https://github.com/alex-crr/what-my-music-looks-like"
+photo      = "img/deezer_graph.jpg"  # lookup card image

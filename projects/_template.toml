@@ -13,6 +13,7 @@ status     = "ACTIVE"          # ACTIVE | LAUNCHED | DONE | PAUSED | ABANDONED |
 summary    = "One line for the lookup table."
 tags       = ["electronics"]   # optional; lower case, each tag is a lookup filter, "vibecoded" is drawn dashed
 # link = "https://github.com/alex-crr/..."  # optional; opened from the lookup
+# photo = "img/x.jpg"         # optional; lookup card image for a log entry (featured: [featured] photo, void: [void] photo)
 # partners_wanted = true       # optional; "partners wanted" + link to the contact sheet
 # draft = true                 # optional; keeps the file off the site, no checks
 

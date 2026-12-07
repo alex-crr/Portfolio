@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as tmp:
     for n in ('a.svg', 'b.jpg', 'v.jpg'):
         (d / 'img' / n).write_text('x')
     put = lambda name, text: (d / 'projects' / name).write_text(text, encoding='utf-8')
-    put('old.toml', BASE.format('Old', 'AC-L01', '2020', 'DONE'))
+    put('old.toml', BASE.format('Old', 'AC-L01', '2020', 'DONE') + 'photo = "img/b.jpg"\n')
     put('now.toml', BASE.format('Now', 'AC-L02', '2024 — PRESENT', 'ACTIVE'))
     put('gone.toml', BASE.format('Gone', 'AC-V01', '2023', 'ABANDONED') + '[void]\ncarried_into = "Big"\nfeeds = "big"\nphoto = "img/v.jpg"\n')
     put('hidden.toml', 'draft = true\nwhatever = 1\n')
@@ -71,6 +71,7 @@ with tempfile.TemporaryDirectory() as tmp:
     entries = load_entries(d / 'projects')
     assert [e['id'] for e in entries] == ['big', 'now', 'old', 'gone'], entries
     assert [e['group'] for e in entries] == ['active', 'active', 'released', 'void'], entries
+    assert entries[2]['photo'] == 'img/b.jpg', entries[2]
     assert entries[3] == {'title': 'Gone', 'dwg': 'AC-V01', 'period': '2023', 'status': 'ABANDONED', 'desc': 'x', 'tags': [],
                           'carried': 'Big', 'feeds': 'big', 'img': 'img/v.jpg', 'id': 'gone', 'group': 'void'}, entries[3]
     assert entries[0] == {
@@ -91,6 +92,7 @@ with tempfile.TemporaryDirectory() as tmp:
     rejects('x.toml', BASE.format('X', 'AC-L09', '2020', 'ACTIVE') + '[void]\ncause = "SCOPE"\n', '[void] is only for PAUSED and later')
     rejects('x.toml', FEATURED.replace('button = "GO"\n', ''), '[reference] needs a button label')
     rejects('x.toml', FEATURED.replace('text = "P1\\n\\nP2"\n', '').split('[[notes.cards]]')[0] + '[[gallery]]' + FEATURED.split('[[gallery]]')[1], '[notes] needs text or')
+    rejects('x.toml', FEATURED.replace('tags = ["HCI"]', 'photo = "img/b.jpg"'), 'top-level photo is for log entries')
     rejects('x.toml', BASE.format('X', 'AC-L01', '2026', 'SHIPPED'), 'status "SHIPPED"')
     rejects('x.toml', BASE.format('X', 'AC-L01', '2026', 'DONE'), 'share drawing_no "AC-L01"')
 print('build checks pass')

@@ -22,7 +22,7 @@ STATUS = {'ACTIVE': 'active', 'LAUNCHED': 'released', 'DONE': 'released',
           'PAUSED': 'void', 'ABANDONED': 'void', 'FAILED': 'void', 'SUPERSEDED': 'void', 'HANDED OVER': 'void'}
 REQUIRED = ('title', 'drawing_no', 'period', 'status', 'summary')
 # allowed keys: None = a value, {} = a table with free keys, {...} = a table, [{...}] = [[array of tables]]
-KEYS = {k: None for k in REQUIRED + ('tags', 'link', 'partners_wanted', 'draft')} | {
+KEYS = {k: None for k in REQUIRED + ('tags', 'link', 'partners_wanted', 'draft', 'photo')} | {
     'featured': dict.fromkeys(('nav', 'field', 'drawing', 'photo', 'keep_drawing_colours', 'overview')),
     'specs': {'technologies': None, 'highlights_label': None, 'highlights': None, 'details': {}, 'table': {}},
     'learnings': dict.fromkeys(('intro', 'points', 'outro')),
@@ -84,6 +84,10 @@ def to_entry(f, stem, base, bad):
 
     e = {'title': f['title'], 'dwg': dwg, 'period': f['period'], 'status': status, 'desc': f['summary'],
          'tags': [str(t).lower() for t in tags]} | pick(f, {'link': 'link', 'partners_wanted': 'partners'})
+    if 'photo' in f:
+        if fe is not None or vo is not None or group == 'void':
+            bad.append('top-level photo is for log entries; use [featured] photo or [void] photo')
+        e['photo'] = f['photo']
     if fe is None:
         bad += [f'[{k}] only works with [featured]' for k in ('specs', 'learnings', 'notes', 'gallery', 'reference') if k in f]
     else:

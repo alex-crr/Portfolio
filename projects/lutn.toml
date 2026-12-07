@@ -1,0 +1,11 @@
+title      = "LUTN / KlipperBotLLM"
+drawing_no = "AC-V09"
+period     = "2025"
+status     = "PAUSED"
+summary    = "Voice assistant for Klipper 3D printers and CNC machines, on a local LLM."
+tags       = ["software", "fabrication"]
+
+# ── void card ──
+[void]
+why   = "A voice assistant inside a Klipper machine, to flatten the learning curve for beginners: speech-to-text, a small local model (Qwen2.5-Coder 3B on Ollama) that explains G-code and errors, and a tool call that sends G-code to the printer. Restarted as KlipperBotLLM at the DeVinci FabLab; waiting for time to get back to it."
+cause = "TIME"
