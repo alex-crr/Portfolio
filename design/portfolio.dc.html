@@ -104,19 +104,7 @@ a:hover{color:var(--acc)}
                   <p style="margin:0;font-size:15px;line-height:1.7;text-wrap:pretty">I'm currently pursuing my engineering degree at ESILV, where I'm developing both technical skills and innovative thinking to create impactful engineering solutions.</p>
                 </div>
                 <div style="background:var(--panel);border-radius:var(--r);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:6px">
-                  <div style="font-family:var(--fM);font-size:10px;letter-spacing:.1em;color:var(--acc);margin-bottom:6px">[A02] SKILLS</div>
-                  <sc-for list="{{ skills }}" as="k" hint-placeholder-count="4">
-                    <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 12px;padding:10px 0;border-top:var(--sep)">
-                      <span style="font-size:14px;font-weight:500">{{ k.name }}</span>
-                      <div style="display:flex;gap:3px">
-                        <sc-for list="{{ k.segs }}" as="g" hint-placeholder-count="4">
-                          <span style="width:14px;height:10px;background:{{ g.bg }};border:1px solid {{ g.bd }};transition:background .2s steps(1) {{ g.d }}"></span>
-                        </sc-for>
-                      </div>
-                      <span style="grid-column:1 / span 2;font-family:var(--fM);font-size:10px;letter-spacing:.1em;color:var(--steel)">{{ k.tier }} — {{ k.note }}</span>
-                    </div>
-                  </sc-for>
-                  <div style="font-family:var(--fM);font-size:10px;letter-spacing:.1em;color:var(--acc);margin:18px 0 6px">[A03] EDUCATION</div>
+                  <div style="font-family:var(--fM);font-size:10px;letter-spacing:.1em;color:var(--acc);margin-bottom:6px">[A02] EDUCATION</div>
                   <sc-for list="{{ education }}" as="e" hint-placeholder-count="3">
                     <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:var(--sep)">
                       <span style="font-family:var(--fM);font-size:10px;color:var(--steel);padding-top:3px">{{ e.date }}</span>
