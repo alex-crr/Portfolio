@@ -1,0 +1,7 @@
+title      = "QMI8658 Arduino library"
+drawing_no = "AC-L05"
+period     = "2026"
+status     = "DONE"
+summary    = "Arduino library for the QMI8658 6-axis IMU: ranges and data rates, interrupts, tap and motion detection, pedometer and FIFO over I2C."
+tags       = ["electronics", "software", "vibecoded"]
+link       = "https://github.com/alex-crr/QMI8658"
